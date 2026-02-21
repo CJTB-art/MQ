@@ -1,0 +1,24 @@
+# Force correct MIME types
+AddType application/manifest+json .json
+AddType text/javascript .js
+AddType application/javascript .js
+
+# Prevent caching issues for service worker
+<FilesMatch "sw\.js">
+  Header set Content-Type "text/javascript"
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+  Header set Pragma "no-cache"
+  Header set Expires "0"
+</FilesMatch>
+
+<FilesMatch "manifest\.json">
+  Header set Content-Type "application/manifest+json"
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+
+# Enable mod_headers if available
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js)$">
+    Header set Content-Type "text/javascript"
+  </FilesMatch>
+</IfModule>

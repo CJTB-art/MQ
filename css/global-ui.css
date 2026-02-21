@@ -1,0 +1,255 @@
+/* =====================================================
+   RPG GLOBAL NAV BUTTONS (BACK + INFO)
+   Drop-in, reusable, theme-friendly
+   ===================================================== */
+
+/* Container */
+.rpg-nav {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 10px;
+  z-index: 9999;
+}
+
+:root {
+  --ui-theme-main: var(--theme-main, #66ffcc);
+  --ui-theme-hover: var(--theme-hover, #88ffe0);
+  --scrollbar-track: rgba(255, 255, 255, 0.05);
+  --scrollbar-thumb: #555;
+  --scrollbar-thumb-hover: #888;
+}
+
+/* Base button style */
+.rpg-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--theme-color);
+  background: linear-gradient(
+    135deg,
+    rgba(20, 20, 20, 0.95),
+    rgba(0, 0, 0, 0.95)
+  );
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 0 0 12px currentColor;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Hover */
+.rpg-btn:hover {
+  background: radial-gradient(
+    circle at top left,
+    var(--ui-theme-hover),
+    var(--ui-theme-main)
+  );
+
+  color: #000;
+  transform: scale(1.1);
+
+  box-shadow: 0 0 12px var(--ui-theme-main), 0 0 28px var(--ui-theme-main),
+    0 0 48px rgba(0, 0, 0, 0.9);
+}
+
+/* Click */
+.rpg-btn:active {
+  transform: scale(0.95);
+}
+
+/* Keyboard accessibility */
+.rpg-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 0 22px var(--ui-theme-main);
+}
+
+/* Tooltip (optional, automatic) */
+.rpg-btn[data-label] {
+  position: relative;
+}
+
+/* Tooltip */
+.rpg-btn[data-label]:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .rpg-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+/* =====================================================
+   Button positioning roles
+   ===================================================== */
+
+/* Back button (left side) */
+.rpg-nav.back {
+  left: 12px;
+  right: auto;
+}
+
+/* Info button (right side) */
+.rpg-nav.info {
+  right: 12px;
+  left: auto;
+}
+
+/* Mobile spacing sync */
+@media (max-width: 480px) {
+  .rpg-nav.back {
+    left: 10px;
+  }
+
+  .rpg-nav.info {
+    right: 10px;
+  }
+}
+
+/* ===== THEME-CONSISTENT HOVER FOR RPG BUTTONS ===== */
+.rpg-nav .rpg-btn {
+  --btn-main: <?= $theme_color ?>; /* fallback for inline theme */
+  --btn-hover: <?= $theme_color ?>;
+}
+
+/* Base hover: default if theme missing */
+.rpg-nav .rpg-btn:hover {
+  background: radial-gradient(
+    circle at top left,
+    var(--btn-hover, #88ffe0),
+    var(--btn-main, #66ffcc)
+  );
+  color: #000;
+  transform: scale(1.1);
+  box-shadow: 0 0 12px var(--btn-main, #66ffcc),
+    0 0 28px var(--btn-main, #66ffcc), 0 0 48px rgba(0, 0, 0, 0.9);
+}
+
+/* THEME-SPECIFIC OVERRIDES */
+
+/* Dark / Black theme for RPG buttons */
+.theme-black .rpg-nav .rpg-btn {
+  --btn-main: #444; /* medium gray for main button */
+  --btn-hover: #888; /* lighter gray for hover */
+}
+
+.theme-fire .rpg-nav .rpg-btn {
+  --btn-main: #ff4500;
+  --btn-hover: #ff7a33;
+}
+
+.theme-water .rpg-nav .rpg-btn {
+  --btn-main: #1e90ff;
+  --btn-hover: #5abfff;
+}
+
+.theme-space .rpg-nav .rpg-btn {
+  --btn-main: #8a2be2;
+  --btn-hover: #a64dff;
+}
+
+.theme-nature .rpg-nav .rpg-btn {
+  --btn-main: #32cd32;
+  --btn-hover: #5ef55e;
+}
+
+.theme-music .rpg-nav .rpg-btn {
+  --btn-main: #ff69b4;
+  --btn-hover: #ff99c4;
+}
+
+/* Hover / glow for black theme */
+.theme-black .rpg-nav .rpg-btn:hover {
+  background: radial-gradient(
+    circle at top left,
+    var(--btn-hover),
+    var(--btn-main)
+  );
+  color: #fff; /* make icon/text white for visibility */
+  transform: scale(1.1);
+  box-shadow: 0 0 12px var(--btn-main), 0 0 28px var(--btn-hover),
+    0 0 48px rgba(255, 255, 255, 0.25); /* subtle white glow to pop on dark bg */
+}
+
+/* Optional: active/click effect */
+.rpg-nav .rpg-btn:active {
+  transform: scale(0.95);
+}
+
+/* Focus accessibility */
+.rpg-nav .rpg-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 0 22px var(--btn-main);
+}
+
+/* Container positions */
+.rpg-nav.back {
+  left: 12px;
+  right: auto;
+}
+.rpg-nav.info {
+  right: 12px;
+  left: auto;
+}
+@media (max-width: 480px) {
+  .rpg-nav.back {
+    left: 10px;
+  }
+  .rpg-nav.info {
+    right: 10px;
+  }
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
